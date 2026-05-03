@@ -1,0 +1,439 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+
+.planner { padding: 0.5rem 0 1rem; }
+
+.planner-title {
+  font-size: 13px; font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 16px;
+}
+.leg {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--color-text-secondary);
+}
+.leg-dot {
+  width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: 52px repeat(5, 1fr);
+  gap: 3px;
+}
+
+.col-head {
+  font-size: 11px; font-weight: 500;
+  color: var(--color-text-secondary);
+  text-align: center; padding: 6px 2px;
+  border-radius: 6px;
+}
+.col-head.active {
+  background: var(--color-background-secondary);
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+/* Semana label */
+.sem-label {
+  font-size: 10px; font-weight: 500;
+  color: var(--color-text-tertiary);
+  writing-mode: horizontal-tb;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px; padding: 4px 0;
+}
+.sem-num {
+  font-size: 11px; font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* Cell base */
+.cell {
+  border-radius: 6px;
+  padding: 6px 7px;
+  min-height: 64px;
+  display: flex; flex-direction: column;
+  gap: 3px;
+  border: 0.5px solid transparent;
+  position: relative;
+}
+.cell-empty {
+  background: var(--color-background-secondary);
+  opacity: 0.35;
+}
+.cell-aula-num {
+  font-size: 9px; font-weight: 500;
+  opacity: 0.65; letter-spacing: 0.03em;
+}
+.cell-tipo {
+  font-size: 9px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+.cell-title {
+  font-size: 11px; font-weight: 500;
+  line-height: 1.35;
+}
+.cell-sub {
+  font-size: 10px;
+  line-height: 1.3;
+  opacity: 0.75;
+  margin-top: 1px;
+}
+.cell-badge {
+  display: inline-block;
+  font-size: 9px; font-weight: 500;
+  padding: 1px 5px;
+  border-radius: 3px;
+  margin-top: 2px;
+  align-self: flex-start;
+}
+
+/* Tipo: conteúdo */
+.t-conteudo {
+  background: #E6F1FB;
+  border-color: #B5D4F4;
+  color: #0C447C;
+}
+.t-conteudo .cell-badge { background: #B5D4F4; color: #042C53; }
+
+/* Tipo: atividade */
+.t-atividade {
+  background: #EAF3DE;
+  border-color: #C0DD97;
+  color: #27500A;
+}
+.t-atividade .cell-badge { background: #C0DD97; color: #173404; }
+
+/* Tipo: lúdica */
+.t-ludica {
+  background: #FAEEDA;
+  border-color: #FAC775;
+  color: #633806;
+}
+.t-ludica .cell-badge { background: #FAC775; color: #412402; }
+
+/* Tipo: revisão */
+.t-revisao {
+  background: #F1EFE8;
+  border-color: #D3D1C7;
+  color: #444441;
+}
+.t-revisao .cell-badge { background: #D3D1C7; color: #2C2C2A; }
+
+/* Tipo: avaliação */
+.t-avaliacao {
+  background: #FCEBEB;
+  border-color: #F7C1C1;
+  color: #791F1F;
+}
+.t-avaliacao .cell-badge { background: #F7C1C1; color: #501313; }
+
+/* Tipo: recuperação */
+.t-recuperacao {
+  background: #EAD1DC;
+  border-color: #ED93B1;
+  color: #4B1528;
+}
+.t-recuperacao .cell-badge { background: #ED93B1; color: #4B1528; }
+
+/* Bloco header */
+.bloco-header {
+  grid-column: 1 / -1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-top: 4px;
+}
+.b1 { background: #D6E4F7; color: #0C447C; }
+.b2 { background: #D9EAD3; color: #27500A; }
+.b3 { background: #D0EFEF; color: #04342C; }
+.bfinal { background: #EAD1DC; color: #4B1528; }
+
+.divider { grid-column: 1/-1; height: 1px; background: var(--color-border-tertiary); margin: 4px 0; }
+</style>
+
+<div class="planner">
+
+  <div class="planner-title">
+    Inglês · 6º Ano · 2º Trimestre · 13 semanas · 26 aulas (seg + qua)
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#378ADD"></div>Conteúdo</div>
+    <div class="leg"><div class="leg-dot" style="background:#639922"></div>Atividade</div>
+    <div class="leg"><div class="leg-dot" style="background:#BA7517"></div>Lúdica ★</div>
+    <div class="leg"><div class="leg-dot" style="background:#888780"></div>Revisão</div>
+    <div class="leg"><div class="leg-dot" style="background:#E24B4A"></div>Avaliação</div>
+    <div class="leg"><div class="leg-dot" style="background:#D4537E"></div>Recuperação</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- Cabeçalho dias -->
+    <div></div>
+    <div class="col-head">Segunda</div>
+    <div class="col-head">Terça</div>
+    <div class="col-head active">Quarta</div>
+    <div class="col-head">Quinta</div>
+    <div class="col-head">Sexta</div>
+
+    <!-- BLOCO 1 -->
+    <div class="bloco-header b1">BLOCO 1 — De onde somos? · Países · Nationalidades · To be</div>
+
+    <!-- Semana 1 -->
+    <div class="sem-label"><span class="sem-num">S1</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 1</span>
+      <span class="cell-title">Abertura do trimestre</span>
+      <span class="cell-sub">Países em inglês · vocabulário visual</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 2</span>
+      <span class="cell-title">Países + bandeiras</span>
+      <span class="cell-sub">Flashcards · ficha de países</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 2 -->
+    <div class="sem-label"><span class="sem-num">S2</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 3</span>
+      <span class="cell-title">To be — Negativa</span>
+      <span class="cell-sub">isn't / aren't · quadro comparativo</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-ludica">
+      <span class="cell-aula-num">Aula 4 ★</span>
+      <span class="cell-title">To be — Interrogativa</span>
+      <span class="cell-sub">Guessing Game em duplas</span>
+      <span class="cell-badge">Lúdica do mês</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 3 -->
+    <div class="sem-label"><span class="sem-num">S3</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 5</span>
+      <span class="cell-title">Nacionalidades</span>
+      <span class="cell-sub">Sufixos -ian/-ese/-ish · integração 3 formas</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 6</span>
+      <span class="cell-title">Prática integrada</span>
+      <span class="cell-sub">Painel "Minha Celebridade" · Ways</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 4 -->
+    <div class="sem-label"><span class="sem-num">S4</span></div>
+    <div class="cell t-revisao">
+      <span class="cell-aula-num">Aula 7</span>
+      <span class="cell-title">Revisão — Bloco 1</span>
+      <span class="cell-sub">Quiz relâmpago · pontos difíceis</span>
+      <span class="cell-badge">Revisão</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 8</span>
+      <span class="cell-title">Produção escrita final</span>
+      <span class="cell-sub">Texto "Quem sou" · encerramento B1</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- BLOCO 2 -->
+    <div class="bloco-header b2">BLOCO 2 — Quem são minhas pessoas? · Família · Genitivo · Possessivos</div>
+
+    <!-- Semana 5 -->
+    <div class="sem-label"><span class="sem-num">S5</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 9</span>
+      <span class="cell-title">Vocabulário de família</span>
+      <span class="cell-sub">mother, father, sister… · árvore fictícia</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 10</span>
+      <span class="cell-title">Consolidação + descrição</span>
+      <span class="cell-sub">Árvore com frases · Ways</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 6 -->
+    <div class="sem-label"><span class="sem-num">S6</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 11</span>
+      <span class="cell-title">Caso Genitivo ('s)</span>
+      <span class="cell-sub">Bart's father · regra visual</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-ludica">
+      <span class="cell-aula-num">Aula 12 ★</span>
+      <span class="cell-title">Possessivos + Jogo</span>
+      <span class="cell-sub">my/his/her/their · Família Secreta</span>
+      <span class="cell-badge">Lúdica do mês</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 7 -->
+    <div class="sem-label"><span class="sem-num">S7</span></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 13</span>
+      <span class="cell-title">Integração do Bloco 2</span>
+      <span class="cell-sub">Genitivo + possessivos juntos</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 14</span>
+      <span class="cell-title">Produção final B2</span>
+      <span class="cell-sub">Galeria · autoavaliação · portfólio</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 8 — avaliação -->
+    <div class="sem-label"><span class="sem-num">S8</span></div>
+    <div class="cell t-revisao">
+      <span class="cell-aula-num">Aula 15</span>
+      <span class="cell-title">Revisão Blocos 1 e 2</span>
+      <span class="cell-sub">Quiz + simulado formatado</span>
+      <span class="cell-badge">Revisão</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-avaliacao">
+      <span class="cell-aula-num">Aula 16</span>
+      <span class="cell-title">Avaliação — B1 e B2</span>
+      <span class="cell-sub">4 seções · adaptada · autoavaliação</span>
+      <span class="cell-badge">Avaliação</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- BLOCO 3 -->
+    <div class="bloco-header b3">BLOCO 3 — Meu lugar no mundo · Casa · There is / There are</div>
+
+    <!-- Semana 9 -->
+    <div class="sem-label"><span class="sem-num">S9</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 17</span>
+      <span class="cell-title">Vocabulário da casa</span>
+      <span class="cell-sub">Cômodos e objetos · planta baixa</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 18</span>
+      <span class="cell-title">Consolidação + descrição</span>
+      <span class="cell-sub">Frases com to be · adjetivos</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 10 -->
+    <div class="sem-label"><span class="sem-num">S10</span></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 19</span>
+      <span class="cell-title">There is / There are</span>
+      <span class="cell-sub">Forma afirmativa · singular/plural</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-conteudo">
+      <span class="cell-aula-num">Aula 20</span>
+      <span class="cell-title">There isn't / aren't</span>
+      <span class="cell-sub">Forma negativa · contraste</span>
+      <span class="cell-badge">Conteúdo</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 11 -->
+    <div class="sem-label"><span class="sem-num">S11</span></div>
+    <div class="cell t-ludica">
+      <span class="cell-aula-num">Aula 21 ★</span>
+      <span class="cell-title">Quarto dos Sonhos</span>
+      <span class="cell-sub">Poster · galeria · lúdica do mês</span>
+      <span class="cell-badge">Lúdica do mês</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-atividade">
+      <span class="cell-aula-num">Aula 22</span>
+      <span class="cell-title">Integração dos 3 Blocos</span>
+      <span class="cell-sub">Perfil completo · texto integrador</span>
+      <span class="cell-badge">Atividade</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- ENCERRAMENTO -->
+    <div class="bloco-header bfinal">ENCERRAMENTO — Revisão geral · Avaliação final · Recuperação paralela</div>
+
+    <!-- Semana 12 -->
+    <div class="sem-label"><span class="sem-num">S12</span></div>
+    <div class="cell t-revisao">
+      <span class="cell-aula-num">Aula 23</span>
+      <span class="cell-title">Revisão — 3 Blocos</span>
+      <span class="cell-sub">Bingo gramatical ★ · Quiz em equipes</span>
+      <span class="cell-badge">Revisão</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-revisao">
+      <span class="cell-aula-num">Aula 24</span>
+      <span class="cell-title">Simulado final</span>
+      <span class="cell-sub">Formato real da prova · ajuste individual</span>
+      <span class="cell-badge">Revisão</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+    <!-- Semana 13 -->
+    <div class="sem-label"><span class="sem-num">S13</span></div>
+    <div class="cell t-avaliacao">
+      <span class="cell-aula-num">Aula 25</span>
+      <span class="cell-title">Avaliação Final</span>
+      <span class="cell-sub">Blocos 1, 2 e 3 · 4 seções · inclusiva</span>
+      <span class="cell-badge">Avaliação</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell t-recuperacao">
+      <span class="cell-aula-num">Aula 26</span>
+      <span class="cell-title">Recuperação + Encerramento</span>
+      <span class="cell-sub">Fichas dif. · galeria · portfólio</span>
+      <span class="cell-badge">Recuperação</span>
+    </div>
+    <div class="cell cell-empty"></div>
+    <div class="cell cell-empty"></div>
+
+  </div>
+</div>

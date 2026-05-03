@@ -1,0 +1,280 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .container { padding: 1rem 0; }
+  .bloco-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: var(--border-radius-md);
+    margin-bottom: 8px; margin-top: 18px;
+    border: 0.5px solid;
+  }
+  .bloco-1 { background: #E6F1FB; border-color: #378ADD; color: #0C447C; }
+  .bloco-2 { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+  .bloco-3 { background: #EEEDFE; border-color: #7F77DD; color: #3C3489; }
+  .bloco-avaliacao { background: #FAEEDA; border-color: #BA7517; color: #633806; }
+  .bloco-extra { background: #F1EFE8; border-color: #888780; color: #444441; }
+  .bloco-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
+  .bloco-title { font-size: 14px; font-weight: 500; }
+  .semana-row {
+    display: grid; grid-template-columns: 90px 1fr 1fr;
+    gap: 8px; margin-bottom: 6px; align-items: start;
+  }
+  .semana-num {
+    font-size: 12px; color: var(--color-text-secondary);
+    padding-top: 9px; text-align: right; padding-right: 4px;
+    white-space: nowrap;
+  }
+  .aula-card {
+    padding: 8px 12px; border-radius: var(--border-radius-md);
+    border: 0.5px solid; font-size: 13px;
+  }
+  .aula-title { font-weight: 500; font-size: 12px; margin-bottom: 2px; }
+  .aula-desc { font-size: 11px; opacity: 0.8; line-height: 1.4; }
+
+  /* Cores por tipo */
+  .tipo-b1 { background: #E6F1FB; border-color: #85B7EB; color: #0C447C; }
+  .tipo-b2 { background: #E1F5EE; border-color: #5DCAA5; color: #085041; }
+  .tipo-b3 { background: #EEEDFE; border-color: #AFA9EC; color: #3C3489; }
+  .tipo-rev { background: #F1EFE8; border-color: #B4B2A9; color: #444441; }
+  .tipo-avalia { background: #FAEEDA; border-color: #FAC775; color: #633806; }
+  .tipo-recup { background: #FCEBEB; border-color: #F7C1C1; color: #791F1F; }
+  .tipo-intro { background: #EAF3DE; border-color: #C0DD97; color: #27500A; }
+
+  .legenda { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .header-cols {
+    display: grid; grid-template-columns: 90px 1fr 1fr;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .col-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
+  .divider { height: 0.5px; background: var(--color-border-tertiary); margin: 14px 0 10px; }
+  .destaque-box {
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 10px 14px; font-size: 12px;
+    color: var(--color-text-secondary); margin-top: 16px; line-height: 1.6;
+  }
+  .destaque-box strong { color: var(--color-text-primary); font-weight: 500; }
+</style>
+
+<div class="container">
+
+  <div class="legenda">
+    <div class="leg-item"><div class="leg-dot" style="background:#378ADD"></div>Bloco 1 – Nacionalidades</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Bloco 2 – Família</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#7F77DD"></div>Bloco 3 – Meu lugar</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#BA7517"></div>Avaliação</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#E24B4A"></div>Recuperação</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#888780"></div>Revisão</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="header-cols">
+    <div></div>
+    <div class="col-label">Aula 1</div>
+    <div class="col-label">Aula 2</div>
+  </div>
+
+  <!-- BLOCO 1 -->
+  <div class="bloco-header bloco-1">
+    <div>
+      <div class="bloco-label">Semanas 1–4</div>
+      <div class="bloco-title">Bloco 1 — De onde somos? (Países e Nacionalidades)</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 1</div>
+    <div class="aula-card tipo-intro">
+      <div class="aula-title">Abertura do trimestre</div>
+      <div class="aula-desc">Apresentação do tema "Identidade". Quem sou eu? De onde sou? Ativação de conhecimento prévio com imagens.</div>
+    </div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">Países e vocabulário inicial</div>
+      <div class="aula-desc">Nomes de países em inglês. Imagens de personagens/jogadores famosos. Pares de flashcards.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 2</div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">Nacionalidades</div>
+      <div class="aula-desc">Sufixos (-ian, -ish, -ese). Exercício: "He is from Brazil → He is Brazilian." Jogo visual.</div>
+    </div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">To be – Negativa</div>
+      <div class="aula-desc">"He isn't from the USA." Quadro comparativo afirmativa vs negativa. Prática oral em duplas.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 3</div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">To be – Interrogativa</div>
+      <div class="aula-desc">"Is she from South Korea?" Estrutura da pergunta. Guessing Game com celebridades/influencers.</div>
+    </div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">Prática integrada</div>
+      <div class="aula-desc">Jogo "Quem é esse?" – perguntas e respostas em cadeia. Fixação lúdica de neg. e interrog.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 4</div>
+    <div class="aula-card tipo-rev">
+      <div class="aula-title">Revisão – Bloco 1</div>
+      <div class="aula-desc">Retomada de países, nacionalidades e verbo to be. Quiz rápido oral/escrito. Correção coletiva.</div>
+    </div>
+    <div class="aula-card tipo-b1">
+      <div class="aula-title">Produção escrita leve</div>
+      <div class="aula-desc">Alunos escrevem 3 frases sobre si mesmos ou personagem favorito. Verbo to be (afirm./neg./interrog.).</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOCO 2 -->
+  <div class="bloco-header bloco-2">
+    <div>
+      <div class="bloco-label">Semanas 5–8</div>
+      <div class="bloco-title">Bloco 2 — Quem são minhas pessoas? (Família e Possessivos)</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 5</div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Vocabulário – Família</div>
+      <div class="aula-desc">Mother, father, brother, sister, grandmother... Imagens de famílias de animes/filmes. Mapa mental.</div>
+    </div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Árvore genealógica fictícia</div>
+      <div class="aula-desc">Alunos desenham/montam a família de um personagem (Simpsons, anime, etc.). Nomeiam em inglês.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 6</div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Caso Genitivo ('s)</div>
+      <div class="aula-desc">"Homer is Bart's father." Estrutura e prática. Evitar gramática abstrata – usar exemplos da árvore criada.</div>
+    </div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Adjetivos Possessivos</div>
+      <div class="aula-desc">My, your, his, her, our, their. Frases curtas: "My sister's name is Maggie." Prática em duplas.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 7</div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Integração 'S + Possessivos</div>
+      <div class="aula-desc">Conectar os dois conteúdos. Frases combinadas. Jogo de descrição: "Whose bag is this? It's her bag."</div>
+    </div>
+    <div class="aula-card tipo-b2">
+      <div class="aula-title">Produção – Minha família</div>
+      <div class="aula-desc">Criação de um mini-pôster/texto sobre família real ou fictícia. Apresentação opcional em pares.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 8</div>
+    <div class="aula-card tipo-rev">
+      <div class="aula-title">Revisão geral – Blocos 1 e 2</div>
+      <div class="aula-desc">Revisão conjunta: to be, países, família, possessivos. Atividade oral e escrita de consolidação.</div>
+    </div>
+    <div class="aula-card tipo-avalia">
+      <div class="aula-title">Avaliação (Blocos 1 e 2)</div>
+      <div class="aula-desc">Prova adaptada ao nível inicial. Questões visuais, lacunas, múltipla escolha. Sem redação longa.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- BLOCO 3 -->
+  <div class="bloco-header bloco-3">
+    <div>
+      <div class="bloco-label">Semanas 9–11</div>
+      <div class="bloco-title">Bloco 3 — Meu lugar no mundo (Casa e There is/are)</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 9</div>
+    <div class="aula-card tipo-b3">
+      <div class="aula-title">Partes da casa + móveis</div>
+      <div class="aula-desc">Bedroom, living room, kitchen, bed, table, TV, chair... Flashcards visuais. Referência ao Minecraft/Sims.</div>
+    </div>
+    <div class="aula-card tipo-b3">
+      <div class="aula-title">There is / There are – Afirmativa</div>
+      <div class="aula-desc">"There is a big TV." / "There are two beds." Estrutura básica. Prática com desenho do quarto dos sonhos.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 10</div>
+    <div class="aula-card tipo-b3">
+      <div class="aula-title">There is / There are – Negativa</div>
+      <div class="aula-desc">"There isn't a pool." / "There aren't any chairs." Comparação com afirmativa. Jogo de verdade ou mentira sobre o quarto.</div>
+    </div>
+    <div class="aula-card tipo-b3">
+      <div class="aula-title">Descrever espaços</div>
+      <div class="aula-desc">Alunos descrevem o quarto dos sonhos em 4-5 frases com there is/are. Pode usar desenho como apoio.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 11</div>
+    <div class="aula-card tipo-rev">
+      <div class="aula-title">Revisão – Bloco 3</div>
+      <div class="aula-desc">Retomada de vocabulário da casa e there is/are. Exercícios de fixação. Correção colaborativa.</div>
+    </div>
+    <div class="aula-card tipo-b3">
+      <div class="aula-title">Integração final dos 3 blocos</div>
+      <div class="aula-desc">Atividade panorâmica: "Who am I? Who is my family? Where do I live?" Produção conjunta da turma.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- AVALIAÇÃO E RECUPERAÇÃO -->
+  <div class="bloco-header bloco-avaliacao">
+    <div>
+      <div class="bloco-label">Semanas 12–13</div>
+      <div class="bloco-title">Avaliação final + Recuperação paralela</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 12</div>
+    <div class="aula-card tipo-rev">
+      <div class="aula-title">Revisão geral do trimestre</div>
+      <div class="aula-desc">Todos os conteúdos: to be, países, família, possessivos, there is/are. Atividade lúdica de revisão (bingo, quiz).</div>
+    </div>
+    <div class="aula-card tipo-avalia">
+      <div class="aula-title">Avaliação final (Bloco 3 + geral)</div>
+      <div class="aula-desc">Prova com questões visuais e contextualizadas. Adaptada ao nível inicial. Ênfase em compreensão, não decoreba.</div>
+    </div>
+  </div>
+
+  <div class="semana-row">
+    <div class="semana-num">Sem. 13</div>
+    <div class="aula-card tipo-recup">
+      <div class="aula-title">Recuperação paralela</div>
+      <div class="aula-desc">Trabalho diferenciado com alunos que não atingiram o mínimo. Atividades adaptadas, reforço oral e visual.</div>
+    </div>
+    <div class="aula-card tipo-intro">
+      <div class="aula-title">Encerramento + antecipação</div>
+      <div class="aula-desc">Celebração das produções do trimestre. Motivação para o 3º trimestre. Mural coletivo da turma.</div>
+    </div>
+  </div>
+
+  <div class="destaque-box">
+    <strong>Nota estratégica:</strong> A avaliação da Semana 8 cobre os Blocos 1 e 2, aliviando a carga da avaliação final. Alunos em recuperação paralela (Sem. 13) recebem atividades orais e/ou com suporte visual — evitar apenas repetir a mesma prova escrita. Unidades 4 e 6 (animais e comida) aparecem somente como vocabulário de apoio em atividades lúdicas, sem virar conteúdo isolado.
+  </div>
+
+</div>
